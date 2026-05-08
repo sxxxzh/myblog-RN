@@ -12,6 +12,12 @@ import {it} from '@jest/globals';
 // Note: test renderer must be required after react-native.
 import renderer from 'react-test-renderer';
 
-it('renders correctly', () => {
-  renderer.create(<App />);
+const flushMicrotasks = () => new Promise<void>((resolve) => setImmediate(resolve));
+
+it('renders correctly', async () => {
+  await renderer.act(async () => {
+    renderer.create(<App />);
+    await flushMicrotasks();
+    await flushMicrotasks();
+  });
 });
